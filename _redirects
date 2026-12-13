@@ -1,0 +1,6 @@
+# Old WordPress URLs -> new site (Netlify / Cloudflare Pages format)
+/wp-content/uploads/2026/08/BH-Sample-A-la-Carte-Menu.pdf          /assets/menus/brook-house-a-la-carte-sample.pdf  301
+/wp-content/uploads/2026/08/BH-Sunday-A-la-Carte-Sample-Menu.pdf   /assets/menus/brook-house-sunday-sample.pdf      301
+/wp-content/uploads/2025/04/New-Layout-Sample.pdf                  /assets/menus/brook-house-wine-list-sample.pdf   301
+/feed/                                                             /                                                301
+/comments/feed/                                                    /                                                301
