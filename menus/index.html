@@ -9,48 +9,56 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Brook House">
 <meta property="og:title" content="Menus | Brook House, Fulham">
-<meta property="og:description" content="Sample à la carte, Sunday lunch and wine menus.">
+<meta property="og:description" content="Sample à la carte, Sunday lunch and wine menus from Brook House, an award-winning gastropub on New Kings Road, Fulham.">
 <meta property="og:url" content="https://brookhousefulham.com/menus/">
 <meta property="og:image" content="https://brookhousefulham.com/assets/img/interior-1500.jpg">
-<meta name="theme-color" content="#5b6d5d">
+<meta name="theme-color" content="#15201a">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/img/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="preload" href="../assets/fonts/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="notice" data-until="2026-12-27"><strong>Closed for Christmas</strong> from 24 to 27 December.</div>
+<div class="notice" data-until="2026-12-27" data-closed-from="2026-12-24" data-closed-until="2026-12-27"><strong>Closed for Christmas</strong> from 24 to 27 December.</div>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="../"><img src="../assets/img/wordmark-green.png" alt="Brook House" width="900" height="82"></a>
+    <a class="brand" href="../" aria-label="Brook House, home"><svg viewBox="0 0 1267 116" aria-hidden="true"><use href="../assets/img/wordmark.svg#wm"/></svg></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="./" aria-current="page">Menus</a></li>
         <li><a href="../contact/">Find us</a></li>
-        <li><a class="btn solid" href="../reservations/" data-resy>Book a table</a></li>
+        <li><a class="btn brass" href="../reservations/" data-resy>Book a table</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <section class="intro">
-    <div class="wrap">
-      <h1>Menus</h1>
-      <p>Our menus change with the seasons, so take these as a sample of what to expect.</p>
-      <nav class="tabs" aria-label="Menus on this page">
-        <a href="#a-la-carte">À la carte</a>
-        <a href="#sunday">Sunday</a>
-        <a href="#wine">Wine list</a>
-      </nav>
+  <section class="page-hero dark grain">
+    <div class="sprig" aria-hidden="true"></div>
+    <div class="grid">
+      <div>
+        <p class="kicker">Menus</p>
+        <h1>Seasonal plates, <em>proper</em> Sunday roasts</h1>
+        <p class="lede">Our menus change with the seasons, so take these as a sample of what to expect.</p>
+        <nav class="tabs" aria-label="Menus on this page">
+          <a href="#a-la-carte">À la carte</a>
+          <a href="#sunday">Sunday</a>
+          <a href="#wine">Wine list</a>
+        </nav>
+      </div>
+      <div class="art">
+        <picture class="arch">
+          <source type="image/webp" srcset="../assets/img/room-sunday.webp">
+          <img src="../assets/img/room-sunday.jpg" width="600" height="800" fetchpriority="high" alt="Bread, boards and kitchenware on a shelf against a green wall">
+        </picture>
+      </div>
     </div>
   </section>
 
-  <div class="band">
-    <div class="wrap">
-
+  <div class="band paper">
       <!-- Sample à la carte. Source: assets/menus/brook-house-a-la-carte-sample.pdf -->
       <section class="menu" id="a-la-carte" aria-labelledby="alc-title">
         <div class="menu-head">
@@ -58,7 +66,7 @@
             <h2 id="alc-title">À la carte</h2>
             <p>Lunch Wednesday to Saturday, dinner Monday to Saturday</p>
           </div>
-          <a class="btn solid" href="../assets/menus/brook-house-a-la-carte-sample.pdf">Download PDF</a>
+          <a class="btn ink" href="../assets/menus/brook-house-a-la-carte-sample.pdf">Download PDF</a>
         </div>
 
         <ul class="snacks">
@@ -144,7 +152,7 @@
             <h2 id="sun-title">Sunday</h2>
             <p>Food served 12pm to 8pm</p>
           </div>
-          <a class="btn solid" href="../assets/menus/brook-house-sunday-sample.pdf">Download PDF</a>
+          <a class="btn ink" href="../assets/menus/brook-house-sunday-sample.pdf">Download PDF</a>
         </div>
 
         <ul class="snacks">
@@ -221,57 +229,45 @@
           <p>A suggested 13.5% service charge will be added to your bill. Prices in pounds sterling.</p>
         </div>
       </section>
-    </div>
   </div>
 
-  <section class="band green" id="wine" aria-labelledby="wine-title">
+  <section class="band dark bottle grain" id="wine" aria-labelledby="wine-title">
     <div class="wrap split">
       <div>
-        <h2 id="wine-title">Wine list</h2>
-        <p class="lead">Sparkling and Champagne, whites, skin contact, rosé and reds, by the glass, 500ml or bottle.</p>
-        <p>The list runs from Brook House favourites to classic Burgundy, Rhône and Barolo, with a page of discoveries from Slovenia to Uruguay.</p>
+        <p class="kicker">The wine list</p>
+        <h2 id="wine-title">From English fizz <em>to Barolo</em></h2>
+        <p class="lede">Sparkling and Champagne, classic and discovery whites, skin contact, rosé and reds, by the glass, 500ml or bottle.</p>
+        <div class="actions"><a class="btn brass" href="../assets/menus/brook-house-wine-list-sample.pdf">Download the wine list</a></div>
       </div>
       <div>
-        <a class="btn light" href="../assets/menus/brook-house-wine-list-sample.pdf">Download the wine list (PDF)</a>
+        <div class="figures">
+          <div><b>76</b><span>wines on the list</span></div>
+          <div><b>16</b><span>countries, from England to Uruguay</span></div>
+          <div><b>27</b><span>by the glass</span></div>
+        </div>
+        <p class="figure-note">Counted from our sample wine list.</p>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site-foot">
+<footer class="site-foot dark grain">
   <div class="wrap">
+    <div class="foot-cta">
+      <h2>Come in, <em>sit down</em>, stay a while.</h2>
+      <div class="actions">
+        <a class="btn brass" href="../reservations/" data-resy>Book a table</a>
+        <a class="btn" href="tel:+442073715283">020 7371 5283</a>
+      </div>
+    </div>
     <div class="cols">
-      <div>
-        <img src="../assets/img/wordmark-cream.png" alt="Brook House" width="900" height="82" loading="lazy">
-        <address>65 New Kings Road<br>Fulham, London SW6 4SG</address>
-      </div>
-      <div>
-        <h2>Visit</h2>
-        <ul>
-          <li><a href="./">Menus</a></li>
-          <li><a href="../reservations/">Book a table</a></li>
-          <li><a href="../contact/#hours">Opening hours</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Contact</h2>
-        <ul>
-          <li><a href="tel:+442073715283">020 7371 5283</a></li>
-          <li><a href="mailto:info@brookhousefulham.com">info@brookhousefulham.com</a></li>
-          <li><a href="mailto:careers@brookhousefulham.com">Careers</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Follow</h2>
-        <ul>
-          <li><a href="https://www.instagram.com/brookhousefulham/" rel="noopener">Instagram</a></li>
-        </ul>
-      </div>
+      <div><h3>Find us</h3><p>65 New Kings Road<br>Fulham, London SW6 4SG</p></div>
+      <div><h3>Visit</h3><ul><li><a href="../menus/">Menus</a></li><li><a href="../reservations/">Book a table</a></li><li><a href="../contact/#hours">Opening hours</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="tel:+442073715283">020 7371 5283</a></li><li><a href="mailto:info@brookhousefulham.com">info@brookhousefulham.com</a></li><li><a href="mailto:careers@brookhousefulham.com">Careers</a></li></ul></div>
+      <div><h3>Follow</h3><ul><li><a href="https://www.instagram.com/brookhousefulham/" rel="noopener">Instagram</a></li></ul></div>
     </div>
-    <div class="base">
-      <small>© <span data-year>2026</span> Brook House. All rights reserved.</small>
-      <small>Dog friendly · Two AA Rosettes, 2026</small>
-    </div>
+    <div class="giant" aria-hidden="true"><svg viewBox="0 0 1267 116"><use href="../assets/img/wordmark.svg#wm"/></svg></div>
+    <div class="base"><span>© <span data-year>2026</span> Brook House. All rights reserved.</span><span>Dog friendly · Two AA Rosettes, 2026</span></div>
   </div>
 </footer>
 <script src="../assets/js/site.js" defer></script>
