@@ -167,87 +167,51 @@
       tl.to(q(".whiteout"), { opacity: 1, duration: 0.1 }, 0.9);
     });
 
-    // 2. Midday: the doors swing open onto the bar.
+    // 2. Midday: the green paintwork parts down the middle, taking the wordmark with it.
     scene(".s-doors", (tl, q) => {
       gsap.set([q(".b2"), q(".b3")], { autoAlpha: 0 });
       fadeOut(tl, q(".b1"), 0.14);
-      tl.to(q(".door.l"), { rotationY: -108, duration: 0.42, ease: "power2.inOut" }, 0.18)
-        .to(q(".door.r"), { rotationY: 108, duration: 0.42, ease: "power2.inOut" }, 0.18)
-        .to(q(".doors"), { autoAlpha: 0, duration: 0.04 }, 0.58)
-        .fromTo(q(".room"), { scale: 1 }, { scale: 1.14, duration: 0.8 }, 0.2);
+      tl.to(q(".half.l"), { xPercent: -100, duration: 0.44, ease: "power3.inOut" }, 0.18)
+        .to(q(".half.r"), { xPercent: 100, duration: 0.44, ease: "power3.inOut" }, 0.18)
+        .fromTo(q(".room"), { scale: 1.18 }, { scale: 1.02, duration: 0.5, ease: "power2.out" }, 0.18)
+        .to(q(".room"), { scale: 1.1, duration: 0.4 }, 0.6);
       fadeIn(tl, q(".b2"), 0.22); fadeOut(tl, q(".b2"), 0.5);
       fadeIn(tl, q(".b3"), 0.64, 0.08);
     });
 
-    // 3. Lunch: the kitchen ticket prints, then the rosettes are stamped on it.
+    // 3. Lunch: the dining room opens out from a small frame to the whole screen.
     scene(".s-lunch", (tl, q) => {
       gsap.set(q(".b2"), { autoAlpha: 0 });
-      tl.fromTo(q(".ticket"), { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% -20px 0%)", duration: 0.56 }, 0.04)
-        .fromTo(q(".ticket"), { y: -40 }, { y: 0, duration: 0.56 }, 0.04)
-        .fromTo(q(".stamp"), { autoAlpha: 0, scale: 2.4, rotation: -28 }, { autoAlpha: 1, scale: 1, rotation: -9, duration: 0.08, ease: "back.out(1.6)" }, 0.62);
-      fadeOut(tl, q(".b1"), 0.6);
-      fadeIn(tl, q(".b2"), 0.68);
+      tl.fromTo(q(".aperture"), { clipPath: matchMedia("(max-width: 860px)").matches ? "inset(18% 14% 46% 14% round 4px)" : "inset(20% 8% 20% 52% round 4px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 0.42, ease: "power2.inOut" }, 0.04)
+        .fromTo(q(".aperture img"), { scale: 1.35 }, { scale: 1.04, duration: 0.96, ease: "power1.out" }, 0.04)
+        .fromTo(q(".scrim-left"), { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.3);
+      fadeOut(tl, q(".b1"), 0.58);
+      fadeIn(tl, q(".b2"), 0.66);
     });
 
-    // 4. Half five: the tap pours a pint, then a glass of wine; the wine list counts up.
+    // 4. Half five: start close on the taps, then drift across the bar to the wine.
     scene(".s-drink", (tl, q, qa) => {
-      const level = q(".level"), stream = q(".stream");
-      gsap.set(level, { attr: { y: 400, height: 0 } });
-      gsap.set(q(".wlevel"), { attr: { y: 262, height: 0 } });
-      gsap.set(q(".wine"), { autoAlpha: 0, x: 60 });
       gsap.set(q(".b2"), { autoAlpha: 0 });
-      gsap.set(q(".handle"), { svgOrigin: "100 6", rotation: 0 });
-      const syncStream = () => {
-        const y = Number(level.getAttribute("y"));
-        stream.setAttribute("height", Math.max(0, y - 62));
-      };
-      tl.to(q(".handle"), { rotation: -30, duration: 0.05, ease: "power2.out" }, 0.02)
-        .fromTo(stream, { opacity: 0 }, { opacity: 0.9, duration: 0.02 }, 0.05)
-        .to(level, { attr: { y: 96, height: 304 }, duration: 0.36, ease: "power1.inOut", onUpdate: syncStream }, 0.06)
-        .to(stream, { opacity: 0, duration: 0.03 }, 0.4)
-        .to(q(".handle"), { rotation: 0, duration: 0.05 }, 0.4);
-      fadeOut(tl, q(".b1"), 0.44);
-      tl.to(q(".pint"), { autoAlpha: 0, x: -70, duration: 0.08, ease: "power2.in" }, 0.46)
-        .to(q(".wine"), { autoAlpha: 1, x: 0, duration: 0.08, ease: "power2.out" }, 0.5)
-        .to(q(".wlevel"), { attr: { y: 180, height: 82 }, duration: 0.22, ease: "power1.out" }, 0.56);
-      fadeIn(tl, q(".b2"), 0.5);
+      tl.fromTo(q(".pan"), { xPercent: -14, scale: 1.22 }, { xPercent: -8, scale: 1.12, duration: 0.42, ease: "power1.inOut" }, 0)
+        .to(q(".pan"), { xPercent: 12, scale: 1.04, duration: 0.5, ease: "power2.inOut" }, 0.44);
+      fadeOut(tl, q(".b1"), 0.42);
+      fadeIn(tl, q(".b2"), 0.56);
       for (const b of qa("[data-count]")) {
         const n = { v: 0 }, end = Number(b.dataset.count);
-        tl.to(n, { v: end, duration: 0.2, ease: "power1.out", onUpdate: () => { b.textContent = Math.round(n.v); } }, 0.62);
+        tl.to(n, { v: end, duration: 0.2, ease: "power1.out", onUpdate: () => { b.textContent = Math.round(n.v); } }, 0.6);
       }
     });
 
-    // 5. Six o'clock: sunset turns to dusk while the scale weighs each steak.
-    scene(".s-dinner", (tl, q) => {
-      const cuts = [
-        { w: 220, cut: "Bavette", gr: "220g", pr: "25" },
-        { w: 300, cut: "Rump", gr: "300g", pr: "33" },
-        { w: 500, cut: "Ribeye", gr: "500g", pr: "70" },
-        { w: 1000, cut: "Côte de boeuf", gr: "1kg", pr: "110" },
-      ];
-      const cutEl = q("[data-cut]"), grEl = q("[data-gr]"), prEl = q("[data-pr]");
-      const needle = q(".needle");
-      const angle = (w) => -135 + (270 * w) / 1000;
-      gsap.set(needle, { svgOrigin: "200 232", rotation: -135 });
+    // 5. Six o'clock: the same dining room, sunset turning to dusk; the cuts arrive one by one.
+    scene(".s-dinner", (tl, q, qa) => {
       gsap.set(q(".b2"), { autoAlpha: 0 });
-      let shown = -1;
-      const readout = () => {
-        const r = Number(gsap.getProperty(needle, "rotation"));
-        const w = ((r + 135) / 270) * 1000;
-        let i = -1;
-        cuts.forEach((c, k) => { if (w >= c.w - 12) i = k; });
-        if (i !== shown && i >= 0) {
-          shown = i;
-          cutEl.textContent = cuts[i].cut; grEl.textContent = cuts[i].gr; prEl.textContent = cuts[i].pr;
-          gsap.fromTo([cutEl, grEl, prEl], { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.35, stagger: 0.05, overwrite: true });
-        }
-      };
-      tl.to(q(".dusk"), { opacity: 1, duration: 1 }, 0);
-      fadeOut(tl, q(".b1"), 0.14);
-      fadeIn(tl, q(".b2"), 0.2);
-      const stops = [[0.22, 0.32], [0.42, 0.5], [0.6, 0.68], [0.78, 0.9]];
-      cuts.forEach((c, k) => {
-        tl.to(needle, { rotation: angle(c.w), duration: stops[k][1] - stops[k][0], ease: "elastic.out(1, 0.55)", onUpdate: readout }, stops[k][0]);
+      tl.fromTo(q(".frame img"), { scale: 1.04 }, { scale: 1.16, duration: 1 }, 0)
+        .to(q(".sunset"), { opacity: 0.25, duration: 0.7 }, 0.15)
+        .to(q(".dusk"), { opacity: 1, duration: 0.7 }, 0.2);
+      fadeOut(tl, q(".b1"), 0.16);
+      fadeIn(tl, q(".b2"), 0.22);
+      qa(".cuts li").forEach((li, i) => {
+        tl.fromTo(li, { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.07, ease: "power2.out" }, 0.3 + i * 0.13);
       });
     });
 
@@ -264,22 +228,15 @@
       fadeIn(tl, q(".b2"), 0.48);
     });
 
-    // 7. Sunday: the plate fills, piece by piece, each one labelled.
-    scene(".s-sunday", (tl, q) => {
+    // 7. Sunday: the kitchen in soft focus; the roast is set down a line at a time.
+    scene(".s-sunday", (tl, q, qa) => {
       gsap.set(q(".b2"), { autoAlpha: 0 });
-      const drop = (items, labels, at) => {
-        tl.fromTo(q(items), { autoAlpha: 0, scale: 1.3, y: -40, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.07, ease: "back.out(1.4)" }, at)
-          .fromTo(labels.map((l) => q(l)), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05 }, at + 0.04);
-      };
-      tl.fromTo([q(".pl-plate"), q(".pl-shadow")], { autoAlpha: 0, scale: 0.85, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.08, ease: "power2.out" }, 0.02);
-      drop(".it-jus", [], 0.12);
-      drop(".it-beef", [".l-beef", ".l-jus"], 0.16);
-      drop(".it-pot", [".l-pot"], 0.28);
-      drop(".it-car", [".l-car"], 0.4);
-      drop(".it-greens", [".l-greens"], 0.52);
-      drop(".it-york", [".l-york"], 0.64);
-      fadeOut(tl, q(".b1"), 0.76);
-      fadeIn(tl, q(".b2"), 0.82);
+      tl.fromTo(q(".still img"), { scale: 1.18 }, { scale: 1.02, duration: 1 }, 0);
+      qa(".parts li").forEach((li, i) => {
+        tl.fromTo(li, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.07, ease: "power2.out" }, 0.12 + i * 0.12);
+      });
+      fadeOut(tl, q(".b1"), 0.7);
+      fadeIn(tl, q(".b2"), 0.78);
     });
 
     // 8. Last orders: the clock runs on to closing; the close section rises in.

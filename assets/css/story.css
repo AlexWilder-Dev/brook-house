@@ -106,81 +106,54 @@ h1, h2, h3, p { margin: 0; }
 .s-map .beat { align-items: center; }
 .s-map .beat .note { max-width: 26ch; }
 
-/* 2 — The doors */
+/* Photographs fill their scene; .ph is any full-bleed image */
+.ph { width: 100%; height: 100%; object-fit: cover; }
+.scrim-left { background: linear-gradient(90deg, rgba(10, 12, 11, 0.82) 0%, rgba(10, 12, 11, 0.55) 34%, rgba(10, 12, 11, 0.08) 68%, rgba(10, 12, 11, 0) 100%); z-index: 2; }
+.photo-copy, .s-lunch .copy, .s-drink .copy, .s-dinner .copy { align-self: center; padding: 120px var(--gutter) 60px; max-width: min(46rem, 100%); }
+@media (max-width: 860px) {
+  .scrim-left { background: linear-gradient(180deg, rgba(10, 12, 11, 0.15) 0%, rgba(10, 12, 11, 0.35) 40%, rgba(10, 12, 11, 0.86) 100%); }
+  .s-lunch .copy, .s-drink .copy, .s-dinner .copy { align-self: end; padding-bottom: 48px; }
+}
+.link { font: 600 0.88rem var(--sans); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 4px; align-self: flex-start; }
+
+/* 2 — The doors: the green paintwork splits, the wordmark with it */
 .s-doors .stage { background: #141c17; color: var(--cream); }
-.s-doors .scrim { background: linear-gradient(180deg, rgba(10, 14, 12, 0.55) 0%, rgba(10, 14, 12, 0) 30%, rgba(10, 14, 12, 0) 55%, rgba(10, 14, 12, 0.7) 100%); z-index: 2; }
-.doors { position: absolute; inset: 0; z-index: 3; display: flex; perspective: 1800px; }
-.door { position: relative; flex: 1; height: 100%; background: linear-gradient(90deg, #1c3026 0%, var(--door) 45%, #253d30 100%); box-shadow: inset 0 0 0 10px #182a20, inset 0 0 0 12px #2c4638; padding: clamp(28px, 5vh, 56px) clamp(22px, 4vw, 64px); display: grid; grid-template-rows: 44% 1fr 1fr; gap: clamp(16px, 3vh, 28px); backface-visibility: hidden; transform-style: preserve-3d; }
-.door.l { transform-origin: left center; }
-.door.r { transform-origin: right center; }
-.door .glass { position: relative; border: 6px solid #182a20; box-shadow: inset 0 0 0 2px var(--brass), inset 0 0 60px rgba(0, 0, 0, 0.6); background: radial-gradient(ellipse at 50% 70%, #8a5a26 0%, #4a3218 45%, #1d1610 100%); display: grid; place-items: center; overflow: hidden; }
-.door .glass::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.09) 42%, rgba(255, 255, 255, 0) 52%); }
-.door .glass span { position: relative; font: 500 clamp(1.6rem, 3.8vw, 3.8rem)/1 var(--serif); letter-spacing: 0.3em; text-indent: 0.3em; background: linear-gradient(180deg, #f8e2a8 0%, #d4a85a 45%, #9b7030 55%, #e9c77f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.6)); }
-.door .glass small { position: absolute; bottom: 14%; white-space: nowrap; font: 600 clamp(0.5rem, 0.9vw, 0.8rem) var(--sans); letter-spacing: 0.3em; color: #d4a85a; opacity: 0.85; }
-.door .panel { border: 6px solid #182a20; box-shadow: inset 0 0 0 1px #2f4a3b, inset 6px 6px 18px rgba(0, 0, 0, 0.35), inset -4px -4px 12px rgba(255, 255, 255, 0.04); }
-.door .knob { position: absolute; top: 56%; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f3d9a6, var(--brass) 55%, #6d4f22); box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45); }
-.door.l .knob { right: 22px; }
-.door.r .knob { left: 22px; }
-.door .kick { position: absolute; left: 12px; right: 12px; bottom: 12px; height: 7%; background: linear-gradient(180deg, #d4ad6c, var(--brass) 40%, #7b5a28); opacity: 0.92; }
-.s-doors .copy { align-self: end; padding: 0 var(--gutter) clamp(40px, 8vh, 90px); }
-.s-doors .hours-card { max-width: 30ch; }
+.s-doors .scrim { background: linear-gradient(180deg, rgba(10, 14, 12, 0.5) 0%, rgba(10, 14, 12, 0) 30%, rgba(10, 14, 12, 0) 55%, rgba(10, 14, 12, 0.72) 100%); z-index: 2; }
+.split { position: absolute; inset: 0; z-index: 3; display: flex; }
+.half { position: relative; width: 50%; height: 100%; overflow: hidden; }
+.half .tex { position: absolute; top: 0; width: 100vw; max-width: none; height: 100%; object-fit: cover; filter: saturate(0.9); }
+.half.l .tex { left: 0; }
+.half.r .tex { right: 0; }
+.half::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(8, 14, 10, 0.15), rgba(8, 14, 10, 0.6)); }
+.half.l { box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.55); }
+.half.r { box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.06); }
+.half .mark { position: absolute; z-index: 1; top: 50%; width: min(72vw, 940px); height: auto; transform: translateY(-50%); color: #cfa868; filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.55)); }
+.half.l .mark { left: calc(50vw - min(36vw, 470px)); }
+.half.r .mark { left: calc(0px - min(36vw, 470px)); }
+.s-doors .copy { align-self: end; padding: 0 var(--gutter) clamp(40px, 8vh, 90px); z-index: 5; }
 .s-doors .say { text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45); }
 
-/* 3 — Lunch: the kitchen ticket */
-.s-lunch .stage { background: var(--paper); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 80px); padding: 140px var(--gutter) 40px; }
-.printer { position: relative; width: min(100%, 460px); justify-self: center; }
-.printer .slot { height: 64px; border-radius: 14px 14px 6px 6px; background: linear-gradient(180deg, #3a403b, #1d221f 70%, #141815); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12); position: relative; z-index: 2; }
-.printer .slot::before { content: ""; position: absolute; right: 22px; top: 18px; width: 7px; height: 7px; border-radius: 50%; background: #8fd19e; box-shadow: 0 0 8px #8fd19e; }
-.printer .slot::after { content: ""; position: absolute; left: 22px; right: 22px; bottom: 7px; height: 3px; border-radius: 3px; background: #050706; }
-.printer .feed { overflow: hidden; margin: -8px 26px 0; }
-.ticket { position: relative; background: #fffdf8; color: #222; font: 500 0.95rem/1.65 var(--mono); padding: 30px 26px 40px; box-shadow: 0 18px 30px rgba(40, 30, 10, 0.16); }
-.ticket::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px; background: linear-gradient(-45deg, transparent 6px, #fffdf8 0) 0 0 / 12px 10px, linear-gradient(45deg, transparent 6px, #fffdf8 0) 0 0 / 12px 10px; background-repeat: repeat-x; }
-.ticket .hd { text-align: center; font-weight: 700; letter-spacing: 0.12em; }
-.ticket .sub { text-align: center; font-size: 0.74rem; color: #666; }
-.ticket hr { border: 0; border-top: 1px dashed #aaa; margin: 12px 0; }
-.ticket .ln { display: flex; justify-content: space-between; gap: 14px; }
-.ticket .ln span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ticket .ft { text-align: center; font-size: 0.74rem; color: #555; }
-.stamp { position: absolute; right: 18px; bottom: 26px; width: 104px; transform: rotate(-9deg); filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25)); }
-.stamp img { border-radius: 12px; }
-.s-lunch .copy { max-width: 34rem; }
-.s-lunch .link { font: 600 0.88rem var(--sans); text-decoration: none; border-bottom: 1px solid var(--brass); padding-bottom: 4px; align-self: flex-start; }
-@media (max-width: 860px) {
-  .s-lunch .stage { grid-template-columns: 1fr; padding-top: 120px; align-content: center; gap: 18px; }
-  .s-lunch .copy { order: -1; }
-  .printer { width: min(84vw, 340px); }
-  .ticket { font-size: 0.74rem; padding: 18px 16px 26px; }
-  .stamp { width: 70px; right: 10px; }
-}
+/* 3 — Lunch: the dining room opens out from a frame */
+.s-lunch .stage { background: #141a16; color: var(--cream); }
+.aperture { overflow: hidden; }
 
-/* 4 — A drink: the pint pours, then the wine */
-.s-drink .stage { background: #e5c287; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 80px); padding: 100px var(--gutter) 40px; }
-.glasses { position: relative; justify-self: center; height: min(66svh, 600px); aspect-ratio: 200 / 420; margin-top: 70px; }
-.glasses > div { position: absolute; inset: 0; }
-.glasses svg { width: 100%; height: 100%; overflow: visible; }
+/* 4 — A drink: a slow camera move across the bar */
+.s-drink .stage { background: #120f0c; color: var(--cream); }
+.s-drink .pan { inset: 0 -25%; }
 .figures { display: grid; grid-template-columns: repeat(3, auto); gap: 8px 36px; justify-content: start; margin-top: 8px; }
-.figures b { font: 400 clamp(3.6rem, 7vw, 6.4rem)/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.figures b { font: 400 clamp(3.4rem, 6.5vw, 6rem)/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; color: var(--brass-hi); }
 .figures span { display: block; font: 500 0.8rem/1.4 var(--sans); }
-.s-drink .link, .s-sunday .link { font: 600 0.88rem var(--sans); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 4px; align-self: flex-start; }
-@media (max-width: 860px) {
-  .s-drink .stage { grid-template-columns: 1fr; align-content: center; padding-top: 120px; gap: 10px; }
-  .glasses { height: min(34svh, 280px); margin-top: 60px; }
-  .figures { gap: 6px 22px; }
-}
 
-/* 5 — Dinner: steak by weight on the kitchen scale */
-.s-dinner .stage { background: linear-gradient(180deg, #b9694a 0%, #8b4f45 100%); color: var(--cream); grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 5vw, 80px); padding: 100px var(--gutter) 40px; }
-.s-dinner .dusk { background: linear-gradient(180deg, #2b2733 0%, #1d1d24 100%); opacity: 0; }
-.scale { position: relative; z-index: 2; justify-self: center; width: min(100%, 520px); }
-.scale svg { width: 100%; height: auto; overflow: visible; }
-.readout { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
-.readout .cut { font: 400 clamp(2rem, 3.6vw, 3.2rem)/1.05 var(--serif); }
-.readout .gr, .readout .pr { font: 600 1.3rem var(--sans); font-variant-numeric: tabular-nums; }
-.readout .pr { color: var(--brass-hi); }
-@media (max-width: 860px) {
-  .s-dinner .stage { grid-template-columns: 1fr; align-content: center; padding-top: 120px; gap: 8px; }
-  .scale { width: min(78vw, 340px); order: 2; }
-}
+/* 5 — Dinner: the same room, sunset then dusk; steak set in type */
+.s-dinner .stage { background: #1a1513; color: var(--cream); }
+.s-dinner .sunset { background: linear-gradient(180deg, rgba(214, 120, 64, 0.42) 0%, rgba(150, 70, 40, 0.38) 100%); z-index: 1; }
+.s-dinner .dusk { background: linear-gradient(180deg, rgba(18, 20, 40, 0.62) 0%, rgba(10, 10, 20, 0.7) 100%); opacity: 0; z-index: 1; }
+.cuts { list-style: none; margin: 6px 0 4px; padding: 0; }
+.cuts { max-width: 30rem; }
+.cuts li { display: grid; grid-template-columns: 2.5em minmax(0, 1fr) auto; align-items: baseline; gap: 0.5em; padding: 10px 0; border-bottom: 1px solid rgba(243, 236, 221, 0.2); font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.cuts b { font: 400 1em/1 var(--serif); font-variant-numeric: lining-nums; color: var(--brass-hi); }
+.cuts span { font: 400 clamp(1.3rem, 2vw, 1.7rem)/1.2 var(--serif); }
+.cuts em { font: 600 1rem var(--sans); font-style: normal; font-variant-numeric: tabular-nums; }
 
 /* 6 — Nine o'clock: the same room, lamps on */
 .s-night .stage { background: #0b0f0d; color: var(--cream); }
@@ -190,20 +163,19 @@ h1, h2, h3, p { margin: 0; }
 .s-night .copy { align-self: end; padding: 0 var(--gutter) clamp(40px, 9vh, 100px); }
 .s-night .say { text-shadow: 0 2px 30px rgba(0, 0, 0, 0.6); }
 
-/* 7 — Sunday: the roast comes together */
-.s-sunday .stage { background: #edeee6; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding: 130px var(--gutter) 40px; }
-.plate { position: relative; justify-self: center; width: min(100%, 720px); }
-.plate svg { width: 100%; height: auto; overflow: visible; }
-.plate text { font: 500 19px var(--sans); fill: var(--ink); }
-.plate .lbl line { stroke: var(--ink); stroke-width: 1; }
+/* 7 — Sunday: the kitchen beside the roast, in words */
+.s-sunday .stage { background: #edeee6; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(28px, 5vw, 90px); padding: 130px var(--gutter) 50px; }
+.still { position: relative; height: min(70svh, 640px); overflow: hidden; border-radius: 3px; box-shadow: 0 30px 60px rgba(27, 33, 29, 0.18); }
+.parts { list-style: none; margin: 0; padding: 0; }
+.parts li { font: italic 400 clamp(1.8rem, 3.2vw, 2.8rem)/1.2 var(--serif); }
 .roasts { list-style: none; padding: 0; margin: 4px 0 0; width: 100%; max-width: 30rem; }
 .roasts li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(27, 33, 29, 0.18); font-size: 1.15rem; }
 .roasts b { font-weight: 500; }
 .roasts .p { font: 600 0.9rem var(--sans); font-variant-numeric: tabular-nums; }
 @media (max-width: 860px) {
-  .s-sunday .stage { grid-template-columns: 1fr; align-content: center; padding-top: 120px; gap: 6px; }
-  .plate { width: min(100%, 460px); order: 2; margin-top: -20px; }
-  .plate .lbl { display: none; }
+  .s-sunday .stage { grid-template-columns: 1fr; align-content: start; padding-top: 112px; gap: 18px; }
+  .still { height: 30svh; order: -1; }
+  .parts li { font-size: 1.6rem; }
 }
 
 /* 8 — Last orders: practical close, in normal flow */
@@ -273,14 +245,13 @@ address { font: 400 1.6rem/1.3 var(--serif); font-style: normal; margin-bottom: 
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media print {
-  .top, .s-map, .s-doors, .s-night, .glasses, .scale, .plate { display: none; }
+  .top, .s-map, .s-doors, .s-night, .layer, .still { display: none; }
   .stage { min-height: 0; display: block; padding: 12pt 0; background: #fff !important; color: #000 !important; }
   .s-close { background: #fff; color: #000; }
 }
 
 /* Finished states when the story isn't animating (no JavaScript, or reduced motion) */
-html:not(.motion) .doors { display: none; }
-html:not(.motion) .glasses .wine { display: none; }
+html:not(.motion) .split { display: none; }
 html:not(.motion) .lamp, html:not(.motion) .s-night .warm { opacity: 1; }
 html:not(.motion) .s-night .dark { opacity: 0.5; }
 html:not(.motion) .stage { padding-top: 110px; padding-bottom: 60px; }

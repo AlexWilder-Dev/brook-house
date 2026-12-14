@@ -9,12 +9,12 @@ Plain static HTML and CSS, with one small script. No build step and no framework
 The home page is one story, **an evening at Brook House**, told as you scroll. Each chapter holds the screen while its own scene plays, and a clock in the top bar keeps the story's time:
 
 1. **Fulham, 1891.** The 1891 map zooms in on King's Road.
-2. **Twelve o'clock.** Two green pub doors swing open onto the bar.
-3. **Lunch.** A kitchen ticket prints dishes from the à la carte; the AA rosettes are stamped on it.
-4. **Half past five.** A pint pours from the tap, then a glass of wine; the wine list counts up (76 wines, 16 countries, 27 by the glass).
-5. **Six o'clock.** Sunset turns to dusk while a kitchen scale weighs the steaks, 220g to 1kg.
-6. **Nine o'clock.** The same room at night; the lamps come on one by one.
-7. **Sunday.** The roast is plated piece by piece, each part labelled.
+2. **Twelve o'clock.** The pub's green paintwork parts down the middle, gilt wordmark and all, onto the bar.
+3. **Lunch.** The dining room opens out from a small frame to the whole screen; two AA Rosettes.
+4. **Half past five.** A slow camera move across the bar, from the Brook House taps to the wine; the wine list counts up (76 wines, 16 countries, 27 by the glass).
+5. **Six o'clock.** The same dining room, sunset turning to dusk; steak by weight, set in type.
+6. **Nine o'clock.** The bar at night; the lamps come on one by one.
+7. **Sunday.** The kitchen beside the roast, set down a line at a time.
 8. **Last orders.** Booking, a live "open now" line, opening and kitchen hours, and how to find us.
 
 | URL | File | |
@@ -24,7 +24,7 @@ The home page is one story, **an evening at Brook House**, told as you scroll. E
 | `/reservations/`, `/contact/` | redirect pages | Old URLs, sent to `/#book` and `/#find` |
 | any missing URL | `404.html` | Not-found page |
 
-How it's built: plain HTML and CSS, with GSAP and ScrollTrigger (scroll-linked animation) and Lenis (smooth scrolling) in `assets/vendor/`, driven by `assets/js/story.js`. The glasses, the scale, the plate and the doors are drawn in code (SVG and CSS); the photographs and map come from the current site. Every word is in the HTML: without JavaScript, or with reduced motion switched on, each scene simply shows its finished state.
+How it's built: plain HTML and CSS, with GSAP and ScrollTrigger (scroll-linked animation) and Lenis (smooth scrolling) in `assets/vendor/`, driven by `assets/js/story.js`. Every picture is Brook House's own: the bar, the dining room, the taps, the kitchen shelf and the green paintwork all come from the current site's media library, as does the 1891 map. Movement is camera work on those photographs (push-ins, pans, a frame opening, the light changing), not illustration. Every word is in the HTML: without JavaScript, or with reduced motion switched on, each scene simply shows its finished state.
 
 ## Preview it
 
@@ -45,7 +45,8 @@ Checks that every local link, image and anchor exists, every image has alt text,
 
 - **Opening hours** live in the table at the end of `index.html` (and the same block in `menus/index.html`), plus the `openingHoursSpecification` block in the `<head>` of `index.html`, which search engines read. Change them together. Each row's `data-open` and `data-close` (24-hour times, `24:00` for midnight) drive the "Open now, until…" line.
 - **Story text** is ordinary HTML in `index.html`, one `<section class="scene">` per chapter. Timings live in `assets/js/story.js`, one block per scene; positions run from 0 (scene start) to 1 (scene end). A scene's `data-t0`/`data-t1` (minutes after midnight) set what the clock shows.
-- **Steak weights and prices** for the scale are in the dinner block of `story.js` (and in the hidden list in `index.html` for screen readers).
+- **Steak weights and prices** are the `cuts` list in the dinner scene of `index.html`.
+- **Awards** in the lunch scene (two AA Rosettes in 2026, one in 2023; The Good Food Guide 2023) come from badges in the current site's media library. Confirm the 2023 ones with Brook House before launch.
 - **Wine figures** (76, 16, 27) were counted from the sample wine list PDF. Recount them when the list changes.
 - **Menus**: edit `menus/index.html` and replace the PDFs in `assets/menus/`, keeping the file names.
 - **Seasonal notice**: the bar at the top hides itself after `data-until`; between `data-closed-from` and `data-closed-until` the status reads "Closed today for Christmas". Change it in `index.html` and `menus/index.html`, or delete the line.
@@ -65,7 +66,7 @@ Upload the whole folder to any static host (Netlify, Cloudflare Pages, GitHub Pa
 - All text, hours, contact details, menus and images come from the current brookhousefulham.com.
 - The Brook House wordmark is redrawn as a vector (`assets/img/wordmark.svg`, traced from the original logo), so it stays sharp at any size.
 - Fonts (EB Garamond and Montserrat, OFL licensed, in `assets/fonts/`) are hosted with the site, not loaded from Google.
-- Every photo is cropped from the two photographs on the current site. A proper shoot of the food, the room and the bar would be the biggest single upgrade.
+- Photography: five of Brook House's own photographs from the current site. A new shoot (food, the kitchen, a full room at night) would slot straight into the same scenes.
 - The Google Maps embed is replaced by a "Get directions" link, so no Maps API key and no third-party map script.
 - Not carried over yet, pending a decision: the Google Tag Manager tag (it would need a cookie banner), the "Stay in the loop" newsletter form (needs the mailing-list provider's details), and the @BusStop_BBQ Instagram link from the old contact page.
 
