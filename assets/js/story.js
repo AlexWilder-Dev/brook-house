@@ -131,16 +131,41 @@
     // The top bar gets a solid backing only over sections that scroll underneath it.
     const theme = (fg, bg = "rgba(0, 0, 0, 0)") => gsap.to(root, { "--fg": fg, "--top-bg": bg, duration: 0.6, overwrite: "auto" });
 
-    const scene = (sel, build) => {
+    // ---------- Scenes ----------
+    // Each scene declares:
+    //   rests — scroll positions (0 → 1 through the scene) where it is meant to be seen at rest.
+    //           The pacing below always settles on one of these, never between them.
+    //   beats — its lines of text, each visible over a window of progress. Text switches at
+    //           those points with a short timed fade; it is never left half-faded by scrolling.
+    // Everything else (camera moves, the doors, the light) follows the scroll exactly.
+    const restPoints = []; // { el, p } pairs, turned into pixels by measureRests()
+    const scene = (sel, { rests = [0], beats = [] }, build) => {
       const el = document.querySelector(sel);
       if (!el) return;
+      for (const p of rests) restPoints.push({ el, p });
+      const beatEls = beats.map(([s, from, to]) => ({ node: el.querySelector(s), from, to, shown: null }));
+      const showBeats = (p, instant) => {
+        for (const b of beatEls) {
+          const want = p >= b.from && p < b.to;
+          if (want === b.shown || !b.node) continue;
+          b.shown = want;
+          gsap.killTweensOf(b.node);
+          if (instant) gsap.set(b.node, { autoAlpha: want ? 1 : 0, y: 0 });
+          else if (want) gsap.fromTo(b.node, { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.75, delay: 0.12, ease: "power3.out" });
+          else gsap.to(b.node, { autoAlpha: 0, y: -18, duration: 0.35, ease: "power2.in" });
+        }
+      };
+      showBeats(0, true);
+      // The top bar takes this scene's colours once it fills most of the screen, so it is
+      // always right when a scene comes to rest on its first frame.
+      ScrollTrigger.create({ trigger: el, start: "top 55%", end: "bottom 45%", onToggle: (st) => st.isActive && theme(el.dataset.fg) });
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
-          trigger: el, start: "top top", end: "bottom bottom", scrub: 0.7,
-          onToggle: (st) => st.isActive && theme(el.dataset.fg),
+          trigger: el, start: "top top", end: "bottom bottom", scrub: 0.6,
           onUpdate: (st) => {
             const p = st.progress;
+            showBeats(p, false);
             if (el.dataset.label) setClock(el.dataset.label, el.dataset.chapter, el.dataset.label === "1891" ? 0 : 720);
             else {
               const t = Number(el.dataset.t0) + (Number(el.dataset.t1) - Number(el.dataset.t0)) * p;
@@ -153,49 +178,33 @@
       tl.to({}, { duration: 0.0001 }, 1); // every timeline spans 0 → 1
       return tl;
     };
-    const fadeIn = (tl, t, at, d = 0.07) => tl.fromTo(t, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: d, ease: "power2.out" }, at);
-    const fadeOut = (tl, t, at, d = 0.06) => tl.to(t, { autoAlpha: 0, y: -30, duration: d, ease: "power2.in" }, at);
 
     // 1. Prologue: zoom into King's Road on the 1891 map.
-    scene(".s-map", (tl, q) => {
-      gsap.set([q(".b1"), q(".b2")], { autoAlpha: 0 });
+    scene(".s-map", { rests: [0, 0.38, 0.72], beats: [[".title", 0, 0.18], [".b1", 0.2, 0.54], [".b2", 0.56, 0.86]] }, (tl, q) => {
       tl.fromTo(q(".map img"), { scale: 1.04 }, { scale: 2.5, duration: 0.92, ease: "power1.inOut" }, 0)
         .to(q(".veil"), { opacity: 0.55, duration: 0.4 }, 0.05)
-        .to(q(".title"), { autoAlpha: 0, y: -50, duration: 0.14, ease: "power2.in" }, 0.08);
-      fadeIn(tl, q(".b1"), 0.26); fadeOut(tl, q(".b1"), 0.48);
-      fadeIn(tl, q(".b2"), 0.56); fadeOut(tl, q(".b2"), 0.82);
-      tl.to(q(".whiteout"), { opacity: 1, duration: 0.1 }, 0.9);
+        .to(q(".whiteout"), { opacity: 1, duration: 0.1 }, 0.9);
     });
 
     // 2. Midday: the green paintwork parts down the middle, taking the wordmark with it.
-    scene(".s-doors", (tl, q) => {
-      gsap.set([q(".b2"), q(".b3")], { autoAlpha: 0 });
-      fadeOut(tl, q(".b1"), 0.14);
+    scene(".s-doors", { rests: [0, 0.8], beats: [[".b1", 0, 0.15], [".b2", 0.17, 0.56], [".b3", 0.6, 1.01]] }, (tl, q) => {
       tl.to(q(".half.l"), { xPercent: -100, duration: 0.44, ease: "power3.inOut" }, 0.18)
         .to(q(".half.r"), { xPercent: 100, duration: 0.44, ease: "power3.inOut" }, 0.18)
         .fromTo(q(".room"), { scale: 1.18 }, { scale: 1.02, duration: 0.5, ease: "power2.out" }, 0.18)
         .to(q(".room"), { scale: 1.1, duration: 0.4 }, 0.6);
-      fadeIn(tl, q(".b2"), 0.22); fadeOut(tl, q(".b2"), 0.5);
-      fadeIn(tl, q(".b3"), 0.64, 0.08);
     });
 
     // 3. Lunch: the dining room opens out from a small frame to the whole screen.
-    scene(".s-lunch", (tl, q) => {
-      gsap.set(q(".b2"), { autoAlpha: 0 });
+    scene(".s-lunch", { rests: [0, 0.5, 0.84], beats: [[".b1", 0, 0.6], [".b2", 0.62, 1.01]] }, (tl, q) => {
       tl.fromTo(q(".aperture"), { clipPath: matchMedia("(max-width: 860px)").matches ? "inset(18% 14% 46% 14% round 4px)" : "inset(20% 8% 20% 52% round 4px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 0.42, ease: "power2.inOut" }, 0.04)
         .fromTo(q(".aperture img"), { scale: 1.35 }, { scale: 1.04, duration: 0.96, ease: "power1.out" }, 0.04)
-        .fromTo(q(".scrim-left"), { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.3);
-      fadeOut(tl, q(".b1"), 0.58);
-      fadeIn(tl, q(".b2"), 0.66);
+        .fromTo(q(".scrim-left"), { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.26);
     });
 
     // 4. Half five: start close on the taps, then drift across the bar to the wine.
-    scene(".s-drink", (tl, q, qa) => {
-      gsap.set(q(".b2"), { autoAlpha: 0 });
+    scene(".s-drink", { rests: [0, 0.9], beats: [[".b1", 0, 0.44], [".b2", 0.5, 1.01]] }, (tl, q, qa) => {
       tl.fromTo(q(".pan"), { xPercent: -14, scale: 1.22 }, { xPercent: -8, scale: 1.12, duration: 0.42, ease: "power1.inOut" }, 0)
         .to(q(".pan"), { xPercent: 12, scale: 1.04, duration: 0.5, ease: "power2.inOut" }, 0.44);
-      fadeOut(tl, q(".b1"), 0.42);
-      fadeIn(tl, q(".b2"), 0.56);
       for (const b of qa("[data-count]")) {
         const n = { v: 0 }, end = Number(b.dataset.count);
         tl.to(n, { v: end, duration: 0.2, ease: "power1.out", onUpdate: () => { b.textContent = Math.round(n.v); } }, 0.6);
@@ -203,40 +212,31 @@
     });
 
     // 5. Six o'clock: the same dining room, sunset turning to dusk; the cuts arrive one by one.
-    scene(".s-dinner", (tl, q, qa) => {
-      gsap.set(q(".b2"), { autoAlpha: 0 });
+    scene(".s-dinner", { rests: [0, 0.86], beats: [[".b1", 0, 0.16], [".b2", 0.2, 1.01]] }, (tl, q, qa) => {
       tl.fromTo(q(".frame img"), { scale: 1.04 }, { scale: 1.16, duration: 1 }, 0)
         .to(q(".sunset"), { opacity: 0.25, duration: 0.7 }, 0.15)
         .to(q(".dusk"), { opacity: 1, duration: 0.7 }, 0.2);
-      fadeOut(tl, q(".b1"), 0.16);
-      fadeIn(tl, q(".b2"), 0.22);
       qa(".cuts li").forEach((li, i) => {
         tl.fromTo(li, { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.07, ease: "power2.out" }, 0.3 + i * 0.13);
       });
     });
 
-    // 6. Nine o'clock: the same room, darker, and the lamps come on one by one.
-    scene(".s-night", (tl, q, qa) => {
-      gsap.set(q(".b2"), { autoAlpha: 0 });
+    // 6. Nine o'clock: the same bar, darker, and the lamps come on one by one.
+    scene(".s-night", { rests: [0, 0.78], beats: [[".b1", 0, 0.4], [".b2", 0.46, 1.01]] }, (tl, q, qa) => {
       tl.fromTo(q(".dark"), { opacity: 0.86 }, { opacity: 0.5, duration: 0.6 }, 0.1)
         .fromTo(q(".room"), { scale: 1.06 }, { scale: 1.12, duration: 1 }, 0)
         .to(q(".warm"), { opacity: 1, duration: 0.4 }, 0.3);
       qa(".lamp").forEach((l, i) => {
         tl.fromTo(l, { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "steps(4)" }, 0.12 + i * 0.07);
       });
-      fadeOut(tl, q(".b1"), 0.4);
-      fadeIn(tl, q(".b2"), 0.48);
     });
 
     // 7. Sunday: the kitchen in soft focus; the roast is set down a line at a time.
-    scene(".s-sunday", (tl, q, qa) => {
-      gsap.set(q(".b2"), { autoAlpha: 0 });
+    scene(".s-sunday", { rests: [0, 0.6, 0.9], beats: [[".b1", 0, 0.7], [".b2", 0.76, 1.01]] }, (tl, q, qa) => {
       tl.fromTo(q(".still img"), { scale: 1.18 }, { scale: 1.02, duration: 1 }, 0);
       qa(".parts li").forEach((li, i) => {
-        tl.fromTo(li, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.07, ease: "power2.out" }, 0.12 + i * 0.12);
+        tl.fromTo(li, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.07, ease: "power2.out" }, 0.12 + i * 0.1);
       });
-      fadeOut(tl, q(".b1"), 0.7);
-      fadeIn(tl, q(".b2"), 0.78);
     });
 
     // 8. Last orders: the clock runs on to closing; the close section rises in.
@@ -254,6 +254,87 @@
       });
       const page = document.querySelector(".page");
       if (page) ScrollTrigger.create({ trigger: page, start: "top top", end: "bottom 70%", onToggle: (st) => st.isActive && theme("#1b211d", "rgba(242, 236, 224, 0.95)") });
+    }
+
+    // ---------- Pacing ----------
+    // Not a scroll hijack: wheel, trackpad, touch and keys all scroll normally, with their
+    // own momentum. When the scroll comes to rest, it settles on the next rest point in the
+    // direction of travel. A nudge past COMMIT (a fraction of the screen) carries on to the
+    // next beat; anything smaller springs back, so a stray twitch never moves the story.
+    // Below the last rest (the "Last orders" section and beyond) scrolling is entirely free.
+    if (lenis && restPoints.length) {
+      const COMMIT = 0.08;   // of the viewport height
+      const IDLE = 140;      // ms without input before settling
+      let rests = [], freeFrom = Infinity, dir = 1, timer = 0, snapping = false, touching = false;
+      const closeEl = document.querySelector(".s-close");
+      const measureRests = () => {
+        const vh = window.innerHeight;
+        rests = restPoints.map(({ el, p }) => Math.round(el.offsetTop + p * (el.offsetHeight - vh)));
+        if (closeEl) rests.push(closeEl.offsetTop);
+        rests = [...new Set(rests)].sort((x, y) => x - y);
+        freeFrom = rests[rests.length - 1] + 2;
+      };
+      ScrollTrigger.addEventListener("refresh", measureRests);
+      measureRests();
+
+      const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const glideTo = (target) => {
+        const from = lenis.scroll, dist = Math.abs(target - from);
+        if (dist < 2) return;
+        snapping = true;
+        const duration = Math.min(1.6, Math.max(0.7, (dist / window.innerHeight) * 0.75));
+        lenis.scrollTo(target, { duration, easing: ease, onComplete: () => { snapping = false; } });
+      };
+      const settle = () => {
+        if (touching) return;
+        const y = typeof lenis.targetScroll === "number" ? lenis.targetScroll : lenis.scroll;
+        if (y >= freeFrom) return;
+        const commit = window.innerHeight * COMMIT;
+        let prev = rests[0], next = rests[rests.length - 1];
+        for (const r of rests) { if (r <= y) prev = r; if (r > y) { next = r; break; } }
+        if (Math.abs(y - prev) < 2) return glideTo(prev);
+        const target = dir > 0 ? (y - prev > commit ? next : prev) : (next - y > commit ? prev : next);
+        glideTo(target);
+      };
+      const later = () => { clearTimeout(timer); timer = setTimeout(settle, IDLE); };
+
+      // Wheel and trackpad: Lenis knows where the scroll is heading, so settle from there as
+      // soon as input pauses. Touch: iOS/Android momentum is native, so wait for it to end.
+      let input = "wheel", lastY = window.scrollY;
+      window.addEventListener("wheel", (e) => {
+        input = "wheel"; snapping = false;
+        if (e.deltaY) dir = Math.sign(e.deltaY);
+        later();
+      }, { passive: true });
+      window.addEventListener("touchstart", () => {
+        input = "touch"; touching = true; clearTimeout(timer);
+        if (snapping) { snapping = false; lenis.scrollTo(window.scrollY, { immediate: true, force: true }); }
+      }, { passive: true });
+      window.addEventListener("touchend", () => { touching = false; later(); }, { passive: true });
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY;
+        if (!snapping && input === "touch" && y !== lastY) dir = Math.sign(y - lastY);
+        lastY = y;
+        if (input === "touch" && !touching && !snapping) later();
+      }, { passive: true });
+
+      // Keys step one beat at a time while in the story; normal scrolling below it.
+      window.addEventListener("keydown", (e) => {
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+        const t = e.target;
+        if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(t.tagName))) return;
+        const y = lenis.scroll;
+        const down = ["PageDown", "ArrowDown"].includes(e.key) || (e.key === " " && !e.shiftKey);
+        const up = ["PageUp", "ArrowUp"].includes(e.key) || (e.key === " " && e.shiftKey);
+        if (!down && !up) return;
+        if (down && y >= freeFrom - 2) return;
+        if (up && y > freeFrom + window.innerHeight * 0.5) return;
+        e.preventDefault();
+        input = "key"; dir = down ? 1 : -1;
+        const target = down ? rests.find((r) => r > y + 4) : [...rests].reverse().find((r) => r < y - 4);
+        if (target !== undefined) glideTo(target);
+      });
+      window.__rests = () => rests;
     }
     window.addEventListener("load", () => ScrollTrigger.refresh());
   }
