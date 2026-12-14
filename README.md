@@ -41,6 +41,15 @@ python3 tools/check_site.py
 
 Checks that every local link, image and anchor exists, every image has alt text, and every page has a title, a description and one `<h1>`.
 
+## Pacing
+
+The story never comes to rest between two states. Each scene lists its **rest points** (where it is meant to be seen) in `assets/js/story.js`, as `rests: [...]` from 0 (scene start) to 1 (scene end).
+
+- When scrolling stops, the page settles on the next rest in the direction of travel. A nudge past 8% of the screen (about one mouse-wheel click) carries on to the next beat; anything smaller springs back. Tune with `COMMIT` and `IDLE` in the pacing block.
+- Text lines are given windows (`beats`) and switch with a short timed fade at those points, so a line is never left half-faded. Camera moves (pans, push-ins, the doors) follow the scroll exactly.
+- Wheel, trackpad, touch and keyboard all scroll natively; it is not a scroll hijack. On phones, snapping waits for momentum to finish, and touching the screen cancels a settle. Space, Page Up/Down and the arrow keys step one beat at a time.
+- Below the last rest (the "Last orders" section) and on the menu page, scrolling is entirely free.
+
 ## Common edits
 
 - **Opening hours** live in the table at the end of `index.html` (and the same block in `menus/index.html`), plus the `openingHoursSpecification` block in the `<head>` of `index.html`, which search engines read. Change them together. Each row's `data-open` and `data-close` (24-hour times, `24:00` for midnight) drive the "Open now, until…" line.
